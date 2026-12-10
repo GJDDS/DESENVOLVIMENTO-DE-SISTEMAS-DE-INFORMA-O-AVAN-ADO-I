@@ -1,0 +1,10 @@
+@model Biblioteca.Domain.Entities.Autor
+@{ ViewData["Title"] = "Excluir autor"; }
+<h1>Excluir autor</h1>
+<p>Confirma a exclusão de <strong>@Model.Nome</strong>?</p>
+<p class="text-muted">Autores com livros cadastrados não podem ser excluídos.</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

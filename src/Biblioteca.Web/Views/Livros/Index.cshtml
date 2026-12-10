@@ -1,0 +1,19 @@
+@model IReadOnlyList<Biblioteca.Domain.Entities.Livro>
+@{ ViewData["Title"] = "Livros"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Livros</h1>
+    <a asp-action="Create" class="btn btn-primary">Novo livro</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Título</th><th>Autor</th><th>Ano</th><th>Disponível</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var livro in Model)
+    {
+        <tr>
+            <td>@livro.Titulo</td><td>@(livro.Autor?.Nome ?? "Autor não encontrado")</td><td>@livro.AnoPublicacao</td>
+            <td>@(livro.Disponivel ? "Sim" : "Não")</td>
+            <td><a asp-action="Edit" asp-route-id="@livro.Id">Editar</a> | <a asp-action="Delete" asp-route-id="@livro.Id">Excluir</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

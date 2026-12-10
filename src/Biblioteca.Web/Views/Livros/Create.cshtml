@@ -1,0 +1,10 @@
+@model Biblioteca.Domain.Entities.Livro
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"] = "Novo livro"; }
+<h1>Novo livro</h1>
+<form asp-action="Create" method="post">
+    <partial name="_Form" model="Model ?? new Biblioteca.Domain.Entities.Livro()" />
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

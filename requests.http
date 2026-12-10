@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:5214
+
+### Lista todos os livros
+GET {{baseUrl}}/api/livros
+Accept: application/json
+
+### Busca um livro por ID
+GET {{baseUrl}}/api/livros/1
+Accept: application/json
+
+### Cadastra um livro
+POST {{baseUrl}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "autorId": 1,
+  "anoPublicacao": 1899,
+  "disponivel": true
+}
+
+### Atualiza um livro
+PUT {{baseUrl}}/api/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "autorId": 1,
+  "anoPublicacao": 1899,
+  "disponivel": false
+}
+
+### Exclui um livro
+DELETE {{baseUrl}}/api/livros/1

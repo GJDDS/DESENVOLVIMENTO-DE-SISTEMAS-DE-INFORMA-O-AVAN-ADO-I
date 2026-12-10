@@ -1,0 +1,6 @@
+@model Biblioteca.Domain.Entities.Livro
+<div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="Titulo" class="form-label"></label><input asp-for="Titulo" class="form-control" /><span asp-validation-for="Titulo" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="AutorId" class="form-label">Autor</label><select asp-for="AutorId" asp-items="ViewBag.AutorId" class="form-select"><option value="">Selecione um autor</option></select><span asp-validation-for="AutorId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="AnoPublicacao" class="form-label"></label><input asp-for="AnoPublicacao" class="form-control" /><span asp-validation-for="AnoPublicacao" class="text-danger"></span></div>
+<div class="form-check mb-3"><input asp-for="Disponivel" class="form-check-input" /><label asp-for="Disponivel" class="form-check-label"></label></div>
